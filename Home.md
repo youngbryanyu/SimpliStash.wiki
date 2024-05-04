@@ -1,0 +1,1 @@
+Welcome to the SimpliStash wiki! The wiki is yet to be implemented.
