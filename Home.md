@@ -1,4 +1,6 @@
-Welcome to the SimpliStash wiki! See the sections below for more details and usage info. FYI a stash is essentially a table of simple string key-value pairs within a node (hence, the name of the database :P).
+Welcome to the SimpliStash wiki! See the sections below for more details and usage info. 
+
+FYI a stash is essentially a table of simple string key-value pairs within a node (hence, the name of the database :P).
 
 - [Setup](https://github.com/youngbryanyu/SimpliStash/wiki/Setup)
 - [Server](https://github.com/youngbryanyu/SimpliStash/wiki/Server)
