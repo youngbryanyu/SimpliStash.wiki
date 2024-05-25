@@ -12,6 +12,7 @@ echo <value>
 
 ```
 > DROP stash
+OK
 ```
 
 ## TCP
