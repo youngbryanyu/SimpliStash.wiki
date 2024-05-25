@@ -1,4 +1,5 @@
 - [Home](https://github.com/youngbryanyu/SimpliStash/wiki)
+- [Setup](https://github.com/youngbryanyu/SimpliStash/wiki/Setup)
 - [CLI](https://github.com/youngbryanyu/SimpliStash/wiki/CLI)
   - [PING](https://github.com/youngbryanyu/SimpliStash/wiki/PING)
 - [Commands](https://github.com/youngbryanyu/SimpliStash/wiki/Commands)
