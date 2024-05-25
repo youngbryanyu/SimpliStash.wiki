@@ -6,8 +6,8 @@ The GET command gets the value corresponding to a key. Returns the null string `
 ```
 get <key> [-name <name>]
 ```
-- `key`: The key that we are getting from the stash.
-- `name`: An optional argument specifying which stash we are operating on. 
+- `key`: The key that we are getting from the stash. Required
+- `name`: The name of the stash we are operating on. Defaults to "default" if not specified. Optional.
 
 ### Example
 In the example below, we set key `month` to `june` in the default stash. Only calling get on `month` from the default stash returns the value.
