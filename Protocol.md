@@ -1,9 +1,50 @@
-The TCP-based protocol used by the server to process input is very simple, and simply encodes and decodes tokens into and from a length-prefixed manner. This means each token sent by the client should be prefixed by its length followed by the delimiter which is CRLF (carriage return line feed), or `\r\n`.
+The protocol used by the server is built on TCP and uses length prefixed messages. 
 
-## Tokens
+The server processes streams of bytes over a TCP connection in the following steps:
+1. Parsing bytes into tokens
+2. Token processing
+
+## Parsing bytes into tokens
+The TCP-based protocol used by the server to process input is very simple, and simply encodes and decodes tokens into and from a length-prefixed manner. This means each token sent by the client should be prefixed by its length followed by the delimiter which is CRLF (carriage return line feed), or `\r\n`. So every token should be sent over the server in the form `<token_length>\r\n<token>`. Each token processed from the bytes sent by the client is appended to a deque of tokens server-side.
+
+For example:
+1. If a client wanted to send the token `PING` to the server, they would send `4\r\nPING`. 
+2. If we wanted to send the two tokens `GET` followed by `KEY`, we would send `3\r\nGET3\r\nKEY`.
+
+If the server doesn't have enough bytes following the length-prefix specified, it will just wait for more input from the client. For example if the client sends `4\r\nPING` and server has only `4\r` or `4\r\nPI` in its buffer, it will not process the bytes yet and will wait for more input.
+
+## Token processing
+Bytes are processed into a deque of tokens which are then processed as commands sequentially. If there aren't enough tokens to process the command at hand, the server will just wait for more input from the client. Tokens that don't correspond to a command are discarded if they're assumed to be the start of a command.
+
+For example, assume the client sends the [SET](https://github.com/youngbryanyu/SimpliStash/wiki/SET) command over the TCP connection:
+```
+3\r\nSET4\r\nname4\r\njohn1\r\n0
+```
+This would then get processed into the deque:
+```
+{SET, name, john, 0}
+```
+The server would then set the key `name` to `john` and clear those tokens.
+
 
 
 ## Response prefixes
+The server prefixes all tokens of responses to the client with the type of response it is sending. There are 3 types of prefixes:
+1. VALUE
+2. ERROR
+3. FATAL
 
-## Command processing
+### VALUE 
+A value prefix is sent prefixing any regular response or value sent back by the server. For example, if a server wanted to send "PONG" back to the client, it would send the encoding: `5\r\nVALUE4\r\nPONG`.
+
+### ERROR
+An error prefix is sent prefixing any recoverable error message sent back by the server. This includes errors that can easily be recovered for example trying to create a stash that already exists. For example, if the server wanted to send "Invalid key" back to the client, it would send the encoding: `5\r\nERROR11\r\nInvalid key`.
+
+### FATAL
+A fatal prefix is sent prefixing any non-recoverable error message sent back by the server. This includes errors that are hard for the server to recover from. For example, if the server wanted to send "Disconnecting..." back to the client, it would send the encoding: `5\r\nFATAL16\r\nDisconnecting...`.
+
+## Invalid protocol handling
+If the client sends invalid length-prefixed messages to the server, the behavior of the server is to disconnect the client. This should not be a problem if communicating with the server through the CLI, since input validation is first handled on the client-side.
+
+
 
