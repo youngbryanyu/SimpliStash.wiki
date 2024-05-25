@@ -31,7 +31,7 @@ GET <key> <num_opt_args> [NAME]
 ```
 - `key`: The key that we are getting from the stash. Required.
 - `num_opt_args`: The number of optional args specified. Required.
-- `NAME`: The name of the stash to operate on. Required.
+- `NAME`: The name of the stash to operate on. Defaults to "default" if not specified. Optional.
 
 ### Example
 `GET name 0` would be encoded as:
