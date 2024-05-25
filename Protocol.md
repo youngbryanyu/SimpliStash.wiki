@@ -49,6 +49,17 @@ The server would now set `age` to `21`, and remove the associated tokens. The de
 {}
 ```
 
+### Example: not enough tokens
+Assume the client sends the following sequence of bytes over the TCP connection:
+```
+3\r\nSET4\r\nname
+```
+This would then get processed into the deque:
+```
+{SET, name}
+```
+Upon seeing this, the server would keep waiting for more input from the client since the SET command requires more arguments to execute.
+
 ## Response prefixes
 The server prefixes all tokens of responses to the client with the type of response it is sending. There are 3 types of prefixes:
 1. VALUE
