@@ -1,0 +1,38 @@
+The get command gets the value corresponding to a key. Returns the null string `*NULL` if the value doesn't exist.
+
+## CLI
+
+### Usage
+```
+get <key> [-name <name>]
+```
+- `key`: The key that we are getting from the stash.
+- `name`: An optional argument specifying which stash we are operating on. 
+
+### Example
+```
+> set month june 
+OK
+> get month
+june
+> get birthday
+*NULL
+> get month -name stash1
+*NULL
+```
+
+## TCP
+Assume all values are encoded using the length-prefixed [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), without spaces in between (the spaces in the TCP format are just for clarification). For example by `SET NAME JOE` I mean `3\r\nSET4\r\nNAME3\r\nJOE` where each value is prefixed by it's length followed by the delimiter `\r\n`.
+
+### Format
+```
+GET <key> <num_opt_args> [NAME]
+```
+- `key`: The key that we are getting from the stash. Required.
+- `num_opt_args`: The number of optional args specified. Required.
+- `NAME`: The name of the stash to operate on. Required.
+
+### Example
+```
+3\r\nGET5\r\nhello1\r\n0
+```
