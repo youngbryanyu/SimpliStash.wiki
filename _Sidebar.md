@@ -1,6 +1,6 @@
 - [Home](https://github.com/youngbryanyu/SimpliStash/wiki)
 - [CLI](https://github.com/youngbryanyu/SimpliStash/wiki/CLI)
-  - [PING](https://github.com/youngbryanyu/SimpliStash/wiki/CLI#PING)
+  - [PING](https://github.com/youngbryanyu/SimpliStash/wiki/PING)
 - [Commands](https://github.com/youngbryanyu/SimpliStash/wiki/Commands)
 - [Configurations](https://github.com/youngbryanyu/SimpliStash/wiki/Configurations)
 - [Protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol)
