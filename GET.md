@@ -10,6 +10,7 @@ get <key> [-name <name>]
 - `name`: An optional argument specifying which stash we are operating on. 
 
 ### Example
+In the example below, we set key `month` to `june` in the default stash. Only calling get on `month` from the default stash returns the value.
 ```
 > set month june 
 OK
@@ -33,6 +34,7 @@ GET <key> <num_opt_args> [NAME]
 - `NAME`: The name of the stash to operate on. Required.
 
 ### Example
+`GET name 0` would be encoded as:
 ```
-3\r\nGET5\r\nhello1\r\n0
+3\r\nGET4\r\nname1\r\n0
 ```
