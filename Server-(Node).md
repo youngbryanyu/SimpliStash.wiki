@@ -10,6 +10,9 @@ sstash-cli <primary_port> <read_only_port> [master_ip] [master_port]
 
 If `master_ip` and `master_port` are both set, the node is started as a [read replica](#read-replica)
 
+### Default stash
+All nodes by default has a stash named "default" which cannot be deleted (it can be cleared though). A **stash** is essentially a table of key-value pairs inside a single node. This stash has all the default settings enforced (this currently cannot be changed). Thus, it has periodic snapshots disabled and supports up to 1 million keys.
+
 ## Primary port
 This is the primary port used for accepting commands and for connecting read-replicas. This port should be used for all write operations. An import consideration to make is that, like Redis, <u>all requests send to the primary port are handled on a single thread</u>. The thread handles all I/O using [Netty](https://netty.io/) NIO (non-blocking IO) to maximize performance. 
 
@@ -30,6 +33,3 @@ The primary port and read-only port each can accept up to 1000 concurrent connec
 
 ### Default max key count
 The default max number of keys allowed in a stash is 1,000,000. 
-
-### Default stash
-When a fresh node is created, it by default has a stash named "default" which cannot be deleted (it can be cleared though). A **stash** is essentially a table of key-value pairs inside a single node. This stash has all the default settings enforced (this currently cannot be changed). Thus, it has periodic snapshots disabled and supports up to 1 million keys.
