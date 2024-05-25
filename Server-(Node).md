@@ -21,6 +21,8 @@ This is the read-only port used for accepting only read commands. All write comm
 ## Read replica
 When a node is configured as a read-replica, all write commands sent to the master node will be forwarded to the read-replica, with some potential delay due to network travel time.
 
+Within a read replica, clients can only connect to the node through the read-only port since the primary port becomes reserved for command forwarding from the master node.
+
 ## Runtime constants
 
 ### Max number of connections
