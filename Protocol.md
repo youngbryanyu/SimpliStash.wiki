@@ -44,7 +44,14 @@ An error prefix is sent prefixing any recoverable error message sent back by the
 A fatal prefix is sent prefixing any non-recoverable error message sent back by the server. This includes errors that are hard for the server to recover from. For example, if the server wanted to send "Disconnecting..." back to the client, it would send the encoding: `5\r\nFATAL16\r\nDisconnecting...`.
 
 ## Invalid protocol handling
-If the client sends invalid length-prefixed messages to the server, the behavior of the server is to disconnect the client. This should not be a problem if communicating with the server through the CLI, since input validation is first handled on the client-side.
+If the client sends invalid length-prefixed messages to the server, the behavior of the server is to disconnect the client. These include things like:
+1. Sending length prefixes that are not at least 1
+2. Sending invalid integers
 
+For example, if the client sends `0\r\nPING` or `abc\r\nPING`, they will be disconnected since 0 is not valid in the protocol and it leaves the server ambiguous on how to interpret the rest of the bytes.
 
+This should not be a problem if communicating with the server through the CLI, since input validation is first handled on the client-side.
+
+## Buffer limit reached
+The max buffer size is set to 3 times the max key length (256 bytes) and max stash length (65536 bytes), which is `197376 bytes` or `~.2 mb`. If the client's buffer exceeds this limit before its commands are processed, they will be disconnected. In practice this shouldn't happen since commands are processed as tokens are parsed and the default Netty server behavior is to process 65536 bytes at a time, which means after at most 65536, command handling will occur to process commands are clean up the buffer.
 
