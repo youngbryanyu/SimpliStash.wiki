@@ -4,9 +4,9 @@ Drops a single stash. Deletes any snapshots of the stash as well.
 
 ### Usage
 ```
-echo <value>
+drop <name>
 ```
-- `value`: The value that the server should echo back. Required.
+- `name`: The name of the stash to drop. Required.
 
 ### Example
 
