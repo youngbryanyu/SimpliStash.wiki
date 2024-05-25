@@ -9,10 +9,10 @@ The `ip` and `port` arguments are required.
 ## Commands
 Below are details to how to use each command available in the CLI. The command names are case-insensitive when using the CLI.
 
-## Read commands
+### Read commands
 - [PING](./ping)
 
-## Write Commands
+### Write Commands
 -
 
-## Replica Commands
+### Replica Commands
