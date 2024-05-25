@@ -19,6 +19,5 @@ FYI a stash is essentially a table of simple string key-value pairs within a nod
   - [EXPIRE](https://github.com/youngbryanyu/SimpliStash/wiki/EXPIRE)
   - [SET](https://github.com/youngbryanyu/SimpliStash/wiki/SET)
 - [Protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol)
-
-TODO: add all pages
-TODO: edit custom side bar
+- [Replication](https://github.com/youngbryanyu/SimpliStash/wiki/Replication)
+- [Snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots)
