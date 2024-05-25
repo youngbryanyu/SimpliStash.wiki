@@ -1,1 +1,2 @@
-Welcome to the SimpliStash wiki! The wiki is yet to be implemented.
+Welcome to the SimpliStash wiki! See the sections below for more details and usage info.
+
