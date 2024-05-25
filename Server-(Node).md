@@ -21,11 +21,13 @@ This is the read-only port used for accepting only read commands. All write comm
 ## Read replica
 When a node is configured as a read-replica, all write commands sent to the master node will be forwarded to the read-replica, with some potential delay due to network travel time.
 
-## Max number of connections
+## Runtime constants
+
+### Max number of connections
 The primary port and read-only port each can accept up to 1000 concurrent connections. However, if a node is configured as a read-replica, its primary port will only allow a single connection in which the master node will connect to forward commands.
 
-## Default max key count
+### Default max key count
 The default max number of keys allowed in a stash is 1,000,000. 
 
-## Default stash
+### Default stash
 When a fresh node is created, it by default has a stash named "default" which cannot be deleted (it can be cleared though). A **stash** is essentially a table of key-value pairs inside a single node. This stash has all the default settings enforced (this currently cannot be changed). Thus, it has periodic snapshots disabled and supports up to 1 million keys.
