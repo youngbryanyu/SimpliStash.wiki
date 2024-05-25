@@ -4,7 +4,6 @@ The INFO command returns information about a single stash. The information retur
 - Whether the values are stored off-heap
 - Whether snapshots to disk are enabled
 
-
 ## CLI
 
 ### Usage
@@ -14,13 +13,16 @@ info [-name <name>]
 - `name`: The specific stash we are operating on. Uses the default stash if not specified. Optional. 
 
 ### Example
-In the example below, we set key `month` to `june` in the default stash. Only calling get on `month` from the default stash returns the value.
+In the example below, we request info about the default stash. Then we request info about the default stash but it doesn't exist.
 ```
 > info
-- Number of keys: 	1
+- Number of keys: 	0
 - Max keys allowed: 	1000000
 - Off-heap: 		true
 - Snapshots enabled: 	false
+
+> info -name burgers
+INFO failed: Stash doesn't exist
 ```
 
 ## TCP
@@ -28,14 +30,13 @@ Assume all values are encoded using the length-prefixed [protocol](https://githu
 
 ### Format
 ```
-GET <key> <num_opt_args> [NAME]
+INFO <num_opt_args> [NAME]
 ```
-- `key`: The key that we are getting from the stash. Required.
 - `num_opt_args`: The number of optional args specified. Required.
-- `NAME`: The name of the stash to operate on. Required.
+- `NAME`: The name of the stash to operate on. Defaults to the default stash if not specified. Required.
 
 ### Example
-`GET name 0` would be encoded as:
+`INFO 1 NAMES` would be encoded as:
 ```
-3\r\nGET4\r\nname1\r\n0
+4\r\nINFO1\r\n15\r\nNAMES
 ```
