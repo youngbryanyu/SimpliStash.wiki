@@ -1,5 +1,5 @@
 ## Starting the server
-Assuming you've already run the setup script, to start a single instance of the server, run:
+Assuming you've already run the setup script, to start a single instance of SimpliStash and have its server listen for commands, run:
 ```
 sstash-cli <primary_port> <read_only_port> [master_ip] [master_port]
 ```
