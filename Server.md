@@ -11,7 +11,11 @@ sstash-cli <primary_port> <read_only_port> [master_ip] [master_port]
 If `master_ip` and `master_port` are both set, the node is started as a [read replica](#read-replica)
 
 ## Primary port
+This is the primary port used for accepting commands and for connecting read-replicas. This port should be used for all write operations. An import consideration to make is that, like Redis, <u>all requests send to the primary port are handled on a single thread</u>. The thread handles all I/O using [Netty](https://netty.io/) NIO (non-blocking IO) to maximize performance. 
+
+Ideally, to maximize performance, all read operations should be sent to the [read-only port](#read-only-port) and the primary port should be used just for write-operations.
 
 ## Read-only port
+This is the read-only port used for accepting only read commands. All write commands send to this port will be rejected, and the client will receive an error message. An important consideration to make is that <u>requests send to the primary port are handled on multiple threads</u>. This means that read-requests sent to this port are highly optimized since they can be performed concurrently. To maximize performance, all read operations should be sent to this port.
 
 ## Read replica
