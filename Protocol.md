@@ -16,6 +16,7 @@ If the server doesn't have enough bytes following the length-prefix specified, i
 ## Token processing
 Bytes are processed into a deque of tokens which are then processed as commands sequentially. If there aren't enough tokens to process the command at hand, the server will just wait for more input from the client. Tokens that don't correspond to a command are discarded if they're assumed to be the start of a command.
 
+### Example: valid tokens
 For example, assume the client sends the [SET](https://github.com/youngbryanyu/SimpliStash/wiki/SET) command over the TCP connection:
 ```
 3\r\nSET4\r\nname4\r\njohn1\r\n0
@@ -26,7 +27,27 @@ This would then get processed into the deque:
 ```
 The server would then set the key `name` to `john` and clear those tokens.
 
-
+### Example: invalid tokens
+Assume the client sends the following sequence of bytes over the TCP connection:
+```
+3\r\nSET4\r\nname4\r\njohn1\r\n05\r\nHELLO5\r\nWORLD3\r\nSET3\r\nage2\r\n211\r\n0
+```
+This would then get processed into the deque:
+```
+{SET, name, john, 0, HELLO, WORLD, SET, age, 21, 0}
+```
+The server would first set `name` to `john`, and remove the associated tokens. The deque after this operation is:
+```
+{HELLO, WORLD, SET, age, 21, 0}
+```
+The server would then discard `HELLO` and `WORLD` since they don't correspond to valid command names. The deque after this is:
+```
+{SET, age, 21, 0}
+```
+The server would now set `age` to `21`, and remove the associated tokens. The deque after this operation is:
+```
+{}
+```
 
 ## Response prefixes
 The server prefixes all tokens of responses to the client with the type of response it is sending. There are 3 types of prefixes:
