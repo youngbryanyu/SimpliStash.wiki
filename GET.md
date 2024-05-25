@@ -1,4 +1,4 @@
-The get command gets the value corresponding to a key. Returns the null string `*NULL` if the value doesn't exist.
+The GET command gets the value corresponding to a key. Returns the null string `*NULL` if the value doesn't exist.
 
 ## CLI
 
