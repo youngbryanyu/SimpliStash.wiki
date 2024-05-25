@@ -1,6 +1,6 @@
 - [Home](https://github.com/youngbryanyu/SimpliStash/wiki)
 - [Setup](https://github.com/youngbryanyu/SimpliStash/wiki/Setup)
-- [Server (Node)](https://github.com/youngbryanyu/SimpliStash/wiki/Server-(Node))
+- [Server](https://github.com/youngbryanyu/SimpliStash/wiki/Server)
 - [CLI (Command Line Interface)](https://github.com/youngbryanyu/SimpliStash/wiki/CLI-(Command-Line-Interface))
 - [Commands](https://github.com/youngbryanyu/SimpliStash/wiki/Commands)
   - [ECHO](https://github.com/youngbryanyu/SimpliStash/wiki/ECHO)
