@@ -28,4 +28,4 @@ The primary port and read-only port each can accept up to 1000 concurrent connec
 The default max number of keys allowed in a stash is 1,000,000. 
 
 ## Default stash
-When a fresh node is created, it by default has a stash named "default" which cannot be deleted (it can be cleared though). This stash has all the default settings enforced (this currently cannot be changed). Thus, it has periodic snapshots disabled and supports up to 1 million keys.
+When a fresh node is created, it by default has a stash named "default" which cannot be deleted (it can be cleared though). A **stash** is essentially a table of key-value pairs inside a single node. This stash has all the default settings enforced (this currently cannot be changed). Thus, it has periodic snapshots disabled and supports up to 1 million keys.
