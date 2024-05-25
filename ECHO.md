@@ -1,4 +1,4 @@
-The echo command simply sends some value to the server. Then the server sends the exact same value back.
+The ECHO command simply sends some value to the server. Then the server sends the exact same value back.
 
 ## CLI
 
