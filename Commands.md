@@ -19,4 +19,4 @@ To see how to use a command and its details, see one of the pages below. Command
 - [REPLICA](https://github.com/youngbryanyu/SimpliStash/wiki/REPLICA)
 
 ## Case sensitivity
-Commands sent directly to the server using the TCP-based protocol are case sensitive, and must be in upper case (along with the optional arguments). However, the CLI handles this case conversion, and commands sent through the CLI are case-insensitive (however, the name of all optional arguments should be typed lower-case). 
+Commands sent directly to the server using the TCP-based [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol) are case sensitive, and must be in upper case (along with the optional arguments). However, the CLI handles this case conversion, and commands sent through the CLI are case-insensitive (however, the name of all optional arguments should be typed lower-case). 
