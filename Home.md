@@ -21,3 +21,5 @@ FYI a stash is essentially a table of simple string key-value pairs within a nod
 - [Protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol)
 - [Replication](https://github.com/youngbryanyu/SimpliStash/wiki/Replication)
 - [Snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots)
+- [Eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction)
+- [TTL (Time-to-live)](https://github.com/youngbryanyu/SimpliStash/wiki/TTL-(Time-to-live))
