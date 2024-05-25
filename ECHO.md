@@ -6,9 +6,10 @@ The echo command simply sends some value to the server. Then the server sends th
 ```
 echo <value>
 ```
-- `value`: This is a required field specifying the value that the server should echo back.
+- `value`: The value that the server should echo back. Required.
 
 ### Example
+In the example below we simply echo `hello world!` then echo `2024`.
 ```
 > echo "hello world!"
 hello world!
@@ -26,6 +27,7 @@ ECHO <value>
 - `value`: This is a required field specifying the value that the server should echo back.
 
 ### Example
+`ECHO hello` would be encoded as:
 ```
 4\r\nECHO5\r\nhello
 ```
