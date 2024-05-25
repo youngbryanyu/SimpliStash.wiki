@@ -18,3 +18,5 @@
 - [Protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol)
 - [Replication](https://github.com/youngbryanyu/SimpliStash/wiki/Replication)
 - [Snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots)
+- [Eviction (LRU)](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction-(LRU))
+- [TTL (Time-to-live)](https://github.com/youngbryanyu/SimpliStash/wiki/TTL-(Time-to-live))
