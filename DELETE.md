@@ -4,24 +4,16 @@ Deletes a key from a stash.
 
 ### Usage
 ```
-create <name> [-off-heap <true/false>] [-max-keys <max_keys>] [-snapshots <true/false>]
+delete <key> [-name <name>]
 ```
-- `name`: The name of the stash to create. Required.
-- `-off-heap`: Whether to store values off-heap. Defaults to true. Optional.
-- `-max-keys`: The max number of keys allowed in the stash before [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction). Defaults to 1,000,000. Optional.
-- `-snapshots`: Whether to take periodic [snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots) to disk. Defaults to false. Optional.
+- `key`: The key to delete. Required.
+- `-name`: The name of the stash to use. Defaults to "default". Optional.
 
 ### Example
-In the example below, we create a stash named "people".
+In the example below, we delete the key `john` from the `default` stash.
 ```
-> create people
+> delete john
 OK
-```
-
-In this second example below, we create a stash named "pizzas" with snapshots enabled, storing values off-heap, and with a limit of 100 keys before eviction kicks in.
-```
-> create pizzas -snapshots true -off-heap false -max-keys 100
-INFO failed: Stash doesn't exist
 ```
 
 ## TCP
