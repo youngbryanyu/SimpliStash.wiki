@@ -30,7 +30,7 @@ For how to send commands directly through the TCP connection, see the [protocol]
 INFO <num_opt_args> [NAME=<name>]
 ```
 - `num_opt_args`: The number of optional arguments specified. Required.
-- `NAME`: The name of the stash to use. Defaults to "default". Optional. 
+- `NAME`: The name of the stash to use. Defaults to `default`. Optional. 
 
 ### Example: no optional arguments
 `INFO 0` would be encoded as:
