@@ -1,1 +1,3 @@
 This project is currently paused, but if you are interested in extending the project, feel free too fork the repo. Reach out to me at `youngyu2002@gmail.com` if you have any questions.
+
+Maven is used as the build tool. You will need to [install it](https://maven.apache.org/install.html). See [maven in 5 minutes](https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) for how to compile, build, test, and run other maven commands.
