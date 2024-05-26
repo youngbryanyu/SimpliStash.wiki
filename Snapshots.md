@@ -24,3 +24,4 @@ When a new snapshot file is created, the current state of the database will be w
 ## Caveats
 > ⚠️ The WAL (write-ahead-log) feature is not yet supported, so all writes that happen in between the ongoing snapshot and the previous snapshot will be lost if a node goes down while a snapshot is being actively written to disk.
 
+> ⚠️ The [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction) ordering is not maintained inside a snapshot. Serializing the in-memory data structure to maintain the eviction ordering is yet to be implemented.
