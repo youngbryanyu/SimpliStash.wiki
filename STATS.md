@@ -1,11 +1,10 @@
-The STATS command returns information about the entire system as a whole and about each stash. The information returned includes:
-
+Returns information about the entire system and about each stash. The information returned includes:
 - On-heap memory stats
 - Off-heap memory stats
 - Disk stats
 - General stash info
 - Info about each stash (similar to when running the [INFO](https://github.com/youngbryanyu/SimpliStash/wiki/INFO) command).
-- Replication info (different for master and slave nodes)
+- Replication info (this is different for master and slave nodes)
 
 ## CLI
 
@@ -14,7 +13,7 @@ The STATS command returns information about the entire system as a whole and abo
 stats
 ```
 
-### Example
+### Example: master node
 In the example below, we request the stats about a master node.
 ```
 > stats
@@ -51,10 +50,11 @@ Replication:
 - Read replica count: 	1
 
 Replica locations:
-- /192.168.1.239/5050
+- /192.168.1.239:5050
 ```
 
-In this second example, we request stats about a replica node.
+### Example: read-replica node
+In this second example, we request stats about a read replica node.
 ```
 > stats
 Heap memory stats (bytes):
