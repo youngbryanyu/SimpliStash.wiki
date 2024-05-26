@@ -7,7 +7,7 @@ Gets the value corresponding to a key. Returns the null string `*NULL` if the va
 get <key> [-name <name>]
 ```
 - `key`: The key to get. Required
-- `-name`: The name of the stash to use. Defaults to "default" if not specified. Optional.
+- `-name`: The name of the stash to use. Defaults to `default` if not specified. Optional.
 
 ### Example: key exists
 In the example below, we get the value associated with the key `month` in the stash `months`. The value `june` is returned.
@@ -32,7 +32,7 @@ GET <key> <num_opt_args> [NAME=<name>]
 ```
 - `key`: `key`: The key to get. Required
 - `num_opt_args`: The number of optional arguments specified. Required.
-- `NAME`: The name of the stash to use. Defaults to "default" if not specified. Optional.
+- `NAME`: The name of the stash to use. Defaults to `default` if not specified. Optional.
 
 ### Example: no optional arguments
 `GET name 0` would be encoded as:
