@@ -32,4 +32,4 @@ When a node is configured as a read-replica, all write commands sent to the mast
 The primary port and read-only port each can accept up to 1000 concurrent connections. However, if a node is configured as a read-replica, its primary port will only allow a single connection which is used by the master node to forward write commands.
 
 ### Default max key count
-The default max number of keys allowed in a stash is 1,000,000. 
+The default max number of keys allowed in a stash is 1,000,000. This can be changed for newly created stashes when using the [CREATE](https://github.com/youngbryanyu/SimpliStash/wiki/CREATE) command.
