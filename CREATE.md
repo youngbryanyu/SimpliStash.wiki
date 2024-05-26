@@ -18,7 +18,7 @@ In this example, we create a stash named "people".
 OK
 ```
 
-### Example: enable all optional arguments
+### Example: with all optional arguments
 In this example, we create a stash named "pizzas" with snapshots enabled, storing values off-heap, and with a limit of 100 keys before eviction kicks in.
 ```
 > create pizzas -snapshots true -off-heap false -max-keys 100
