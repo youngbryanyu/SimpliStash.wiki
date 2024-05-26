@@ -1,4 +1,4 @@
-To see how to use a command and its details, see one of the pages below. Commands are split into 3 categories: read, write, and replica.
+For how to use a command and its details (either through the CLI or TCP protocol), see one of the pages below. Commands are split into 3 categories: read, write, and replica.
 
 ## Read commands
 - [ECHO](https://github.com/youngbryanyu/SimpliStash/wiki/ECHO)
