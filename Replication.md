@@ -1,7 +1,7 @@
 Single-leader (or master-slave) replication is supported. However, the current implementation is trivial and there are still improvements to be made to improve consistency and fault-tolerance.
 
 ## Creating a read-replica
-In order to initialize a node as a read-replica, a node must be started with the `master_ip` and `master_port` arguments set. See the [server](https://github.com/youngbryanyu/SimpliStash/wiki/Server) page for more about starting a single node. When these arguments are set, the client will send the [REPLICA](https://github.com/youngbryanyu/SimpliStash/wiki/REPLICA) command to the server, which registers the current node as a read-replica with the master node and connects the master node to the current read-replica node's primary port. 
+In order to initialize a node as a read-replica, a node must be started with the `master_ip` and `master_port` arguments set. See the [server](https://github.com/youngbryanyu/SimpliStash/wiki/Server) page for more about spinning up nodes. When these arguments are set, the client will send the [REPLICA](https://github.com/youngbryanyu/SimpliStash/wiki/REPLICA) command to the server, which registers the current node as a read-replica with the master node and connects the master node to the current read-replica node's primary port. 
 
 If the `master_ip` and `master_port` are invalid when initializing a read-replica node, the startup will fail and terminate.
 
