@@ -10,10 +10,10 @@ Returns information about a single stash. The information returned includes:
 ```
 info [-name <name>]
 ```
-- `-name`: The name of the stash to use. Defaults to "default". Optional. 
+- `-name`: The name of the stash to use. Defaults to `default`. Optional. 
 
 ### Example
-In the example below, we request info about the default stash.
+In the example below, we request info about the `default` stash.
 ```
 > info
 - Number of keys: 	0
