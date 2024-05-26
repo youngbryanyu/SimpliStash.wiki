@@ -1,4 +1,4 @@
-The GET command gets the value corresponding to a key. Returns the null string `*NULL` if the value doesn't exist.
+Gets the value corresponding to a key. Returns the null string `*NULL` if the value doesn't exist or has expired.
 
 ## CLI
 
@@ -6,35 +6,42 @@ The GET command gets the value corresponding to a key. Returns the null string `
 ```
 get <key> [-name <name>]
 ```
-- `key`: The key that we are getting from the stash. Required
-- `name`: The name of the stash we are operating on. Defaults to "default" if not specified. Optional.
+- `key`: The key to get. Required
+- `name`: The name of the stash to use. Defaults to "default" if not specified. Optional.
 
-### Example
-In the example below, we set key `month` to `june` in the default stash. Only calling get on `month` from the default stash returns the value.
+### Example: key exists
+In the example below, we get the value associated with the key `month` in the stash `months`. The value `june` is returned.
 ```
-> set month june 
-OK
-> get month
+> get month -name months
 june
-> get birthday
-*NULL
-> get month -name stash1
+```
+
+### Example: key doesn't exist
+In the example below, we get the value associated with the key `month` in the stash `default`. The value `*NULL` is returned since the value doesn't exist.
+```
+> get month
 *NULL
 ```
 
 ## TCP
-Assume all values are encoded using the length-prefixed [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), without spaces in between (the spaces in the TCP format are just for clarification). For example by `SET NAME JOE` I mean `3\r\nSET4\r\nNAME3\r\nJOE` where each value is prefixed by it's length followed by the delimiter `\r\n`.
+For how to send commands directly through the TCP connection, see the [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol) section.
 
 ### Format
 ```
-GET <key> <num_opt_args> [NAME]
+GET <key> <num_opt_args> [NAME=<name>]
 ```
-- `key`: The key that we are getting from the stash. Required.
-- `num_opt_args`: The number of optional args specified. Required.
-- `NAME`: The name of the stash to operate on. Defaults to "default" if not specified. Optional.
+- `key`: `key`: The key to get. Required
+- `num_opt_args`: The number of optional arguments specified. Required.
+- `NAME`: The name of the stash to use. Defaults to "default" if not specified. Optional.
 
-### Example
+### Example: no optional arguments
 `GET name 0` would be encoded as:
 ```
 3\r\nGET4\r\nname1\r\n0
+```
+
+### Example: with optional arguments
+`GET name 1 NAME=names` would be encoded as:
+```
+3\r\nGET4\r\nname1\r\n110\r\nNAME=names
 ```
