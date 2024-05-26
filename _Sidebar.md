@@ -20,6 +20,5 @@
 - [Snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots)
 - [Eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction)
 - [TTL (Time-to-live)](https://github.com/youngbryanyu/SimpliStash/wiki/TTL-(Time-to-live))
-- [Examples](https://github.com/youngbryanyu/SimpliStash/wiki/Examples)
 - [Contributing](https://github.com/youngbryanyu/SimpliStash/wiki/Contributing)
 
