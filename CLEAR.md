@@ -1,4 +1,4 @@
-The CLEAR command clears all keys from a single stash.
+The CLEAR command clears all keys from a single stash. Responds with `OK` if successful.
 
 ## CLI
 
@@ -6,28 +6,32 @@ The CLEAR command clears all keys from a single stash.
 ```
 clear [-name <name>]
 ```
-- `name`: The specific stash we are operating on. Defaults to "default" if not specified. Optional. 
+- `name`: The name of the stash to use. Defaults to `default`. Optional. 
 
 ### Example
-In the example below, we clear the default stash, then clear the pizzas stash.
+In the example below, we clear the pizzas stash.
 ```
-> clear
-OK
 > clear -name pizzas
 OK
 ```
 
 ## TCP
-Assume all values are encoded using the length-prefixed [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), without spaces in between (the spaces in the TCP format are just for clarification). For example by `SET NAME JOE` I mean `3\r\nSET4\r\nNAME3\r\nJOE` where each value is prefixed by it's length followed by the delimiter `\r\n`.
+For how to send commands directly through the TCP connection, see the [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol) section.
 
 ### Format
 ```
-CLEAR <num_opt_args> [NAME]
+CLEAR <num_opt_args> [NAME=<name>]
 ```
 - `num_opt_args`: The number of optional args specified. Required.
-- `NAME`: The name of the stash to operate on. Defaults to "default" if not specified. Optional.
+- `NAME`: The name of the stash to use. Defaults to `default`. Optional. 
 
-### Example
+### Example: no optional arguments
+`CLEAR 0` would be encoded as:
+```
+5\r\nCLEAR1\r\n0
+```
+
+### Example: with optional arguments
 `CLEAR 1 NAMES` would be encoded as:
 ```
 5\r\nCLEAR1\r\n15\r\nNAMES
