@@ -14,7 +14,7 @@ If performing read commands through the primary port, lazy expiration of keys is
 ## TTL data structures
 The expirations for each key are stored in 2 in memory data structures:
 1. A map of key to expiration time. This is for O(1) access to the expiration time of a key during lazy expiration.
-2. A wheel of 1440 buckets where each bucket stores keys and their expiration times. Each bucket holds a window of keys, and the bucket index for an expiration time is determined by `(expiration_time / window_size) % num_buckets`, which is `(expiration_time / 60,000 ms) % 1440`. Each bucket is sorted in ascending order using a red-black tree for O(log(n)) insertion, removal, and access to the key with the smallest expiration timestamp during active expiration. 
+2. A wheel of 1440 buckets where each bucket stores keys and their expiration times. Each bucket holds a window of keys, and the bucket index for an expiration time is determined by `(expiration_time / window_size) % num_buckets`, which is `(expiration_time / 60,000 ms) % 1440`. Each bucket is sorted in ascending order using a red-black tree ([tree set](https://docs.oracle.com/javase/8/docs/api/java/util/TreeSet.html)) for O(log(n)) insertion, removal, and access to the key with the smallest expiration timestamp during active expiration. 
 
 ## Largest supported TTL
 The max supported TTL value is 157,784,630,000 which is 50,000 years. Attempting to set a larger TTL value will fail and cause an error message to be returned from the server
