@@ -1,4 +1,4 @@
-TTL is supported for all keys to have them auto-expire.
+TTL is supported to allow keys to auto-expire.
 
 ## Setting TTL
 There are two ways to set a TTL for a key:
