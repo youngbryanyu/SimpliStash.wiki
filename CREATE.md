@@ -7,9 +7,9 @@ Creates a new stash. Fails if the stash name is already taken, or if the stash n
 create <name> [-off-heap <true/false>] [-max-keys <max_keys>] [-snapshots <true/false>]
 ```
 - `name`: The name of the stash to create. Required.
-- `-off-heap`: Whether to store values off-heap. Defaults to true. Optional.
-- `-max-keys`: The max number of keys allowed in the stash before [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction) occurs. Defaults to 1,000,000. Optional.
-- `-snapshots`: Whether to take periodic [snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots) to disk. Defaults to false. Optional.
+- `-off-heap`: Whether to store values off-heap. Defaults to `true`. Optional.
+- `-max-keys`: The max number of keys allowed in the stash before [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction) occurs. Defaults to `1,000,000`. Optional.
+- `-snapshots`: Whether to take periodic [snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots) to disk. Defaults to `false`. Optional.
 
 ### Example: no optional arguments
 In this example, we create a stash named "people".
@@ -34,9 +34,9 @@ CREATE <name> <num_opt_args> [OFF_HEAP=<true/false>] [MAX_KEYS=<max_keys>] [SNAP
 ```
 - `name`: The name of the stash to create. Required.
 - `num_opt_args`: The number of optional arguments specified. Required.
-- `OFF_HEAP`: Whether to store values off-heap. Defaults to true. Optional.
-- `MAX_KEYS`: The max number of keys allowed in the stash before [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction) occurs. Defaults to 1,000,000. Optional.
-- `SNAPSHOTS`: Whether to take periodic [snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots) to disk. Defaults to false. Optional.
+- `OFF_HEAP`: Whether to store values off-heap. Defaults to `true`. Optional.
+- `MAX_KEYS`: The max number of keys allowed in the stash before [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction) occurs. Defaults to `1,000,000`. Optional.
+- `SNAPSHOTS`: Whether to take periodic [snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots) to disk. Defaults to `false`. Optional.
 
 ### Example: no optional arguments
 `CREATE pizzas 0` would be encoded as:
