@@ -16,7 +16,7 @@ sstash-cli localhost 3000
 Just like a regular terminal, you can use the `up` and `down` arrows to scroll through your previous command history.
 
 ## Exiting the CLI
-To exit the CLI, you must use type `exit`. Sending an interrupt with `^c` will only cause a new line of prompt to be printed and discard the current text entered.
+To exit the CLI, you must use type `exit` or send an EOF signal using `^d`. Sending an interrupt with `^c` will only cause a new line of prompt to be printed and discard the current text entered.
 
 ## Checking connection
 The CLI quietly sends a PING request before each command sent to ensure the connection with the server is still there. Upon a losing connection to the server, the CLI automatically closes on the next command entered.
