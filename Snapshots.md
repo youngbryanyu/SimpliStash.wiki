@@ -1,12 +1,23 @@
 Periodic snapshots to disk are supported.
 
-## Snapshot delay
-If enabled, snapshots to disk are taken with a 60 second delay between the end of the last snapshot operation and the start of the next one. If no write operations occurred over the 60 second delay, no new snapshot will be made and 
+## Delay between snapshots
+If enabled, snapshots to disk are taken with a 60 second delay between the end of the last snapshot operation and the start of the next one. If no write operations occurred over the 60 second delay, no new snapshot will be made.
+
+This means that after a snapshot is taken, a 60 second time window will elapse before the next attempted snapshot is taken (assuming a write happened).
 
 ## Enabling snapshots
-Snapshots can be enabled only when creating a new stash with the [CREATE](https://github.com/youngbryanyu/SimpliStash/wiki/CREATE) command.
+Snapshots can be enabled only when creating a new stash with the [CREATE](https://github.com/youngbryanyu/SimpliStash/wiki/CREATE) command. All snapshots are written to the `snapshot_files` directory in the root directory of the project.
 
 Snapshots are disabled for the `default` stash.
+
+## Initializing from a snapshot
+When spinning up a node, all stashes backed up to disk in the `snapshot_files` directory will be created and populated. The snapshot will restore:
+1. All node configurations (e.g. name, max keys, off-heap, etc)
+2. All keys and values
+3. Expiration times of all TTLed keys
+
+## Serialization
+Similar to the network [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), everything is serialized to disk
 
 ## Caveats
 > ⚠️ The WAL (write-ahead-log) feature is not yet supported, so all writes that happen in between the ongoing snapshot and the previous snapshot will be lost if a node goes down while a snapshot is being actively written to disk.
