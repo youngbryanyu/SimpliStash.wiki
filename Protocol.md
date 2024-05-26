@@ -5,13 +5,13 @@ The server processes streams of bytes over a TCP connection in the following ste
 2. Token processing into commands
 
 ## Parsing bytes into tokens
-The TCP-based protocol used by the server to process input is very simple, and simply encodes and decodes tokens into and from a length-prefixed manner. This means each token sent by the client should be prefixed by its length followed by the delimiter which is CRLF (carriage return line feed), or `\r\n`. So every token should be sent over the server in the form `<token_length>\r\n<token>`. Each token processed from the bytes sent by the client is appended to a deque of tokens server-side.
+The TCP-based protocol used by the server to process input is very simple, and simply encodes tokens to bytes and decodes bytes into tokens using a length-prefixed format. This means each token sent by the client should be prefixed by its length followed by the delimiter which is CRLF (carriage return line feed), or `\r\n`. So every token should be sent over the server in the form `<token_length>\r\n<token>`. Each token processed from the bytes sent by the client is appended to a deque of tokens server-side.
 
 For example:
 1. If a client wanted to send the token `PING` to the server, they would send `4\r\nPING`. 
 2. If we wanted to send the two tokens `GET` followed by `KEY`, we would send `3\r\nGET3\r\nKEY`.
 
-If the server doesn't have enough bytes following the length-prefix specified, it will just wait for more input from the client. For example if the client sends `4\r\nPING` and server has only `4\r` or `4\r\nPI` in its buffer, it will not process the bytes yet and will wait for more input.
+If the server doesn't have enough bytes following the length-prefix specified, it will just wait for more input from the client. For example if the client sends `4\r\nPING` and server has only received `4\r` or `4\r\nPI` in its buffer, it will not process the bytes yet and will wait for more input from the client.
 
 ## Token processing into commands
 Bytes are processed into a deque of tokens which are then processed as commands sequentially. If there aren't enough tokens to process the command at hand, the server will just wait for more input from the client. Tokens that don't correspond to a command are discarded if they're assumed to be the start of a command.
@@ -40,7 +40,7 @@ The server would first set `name` to `john`, and remove the associated tokens. T
 ```
 {HELLO, WORLD, SET, age, 21, 0}
 ```
-The server would then discard `HELLO` and `WORLD` since they don't correspond to valid command names. The deque after this is:
+The server would then discard `HELLO` and `WORLD` since they don't correspond to valid [command](https://github.com/youngbryanyu/SimpliStash/wiki/Commands) names. The deque after this is:
 ```
 {SET, age, 21, 0}
 ```
