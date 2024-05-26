@@ -4,5 +4,6 @@ Currently configurations are fixed and cannot be configured within some configur
 - Netty server configurations
 - Max key and value sizes
 - Runtime defaults (e.g. whether to enable snapshots by default)
+- Whether to store values on-heap or off-heap by default
 
 The above are just a few to name, and many other configurations should be made configurable in a future update.
