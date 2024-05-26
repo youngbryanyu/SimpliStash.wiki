@@ -39,7 +39,7 @@ CREATE <name> <num_opt_args> [OFF_HEAP=<true/false>] [MAX_KEYS=<max_keys>] [SNAP
 - `SNAPSHOTS`: Whether to take periodic [snapshots](https://github.com/youngbryanyu/SimpliStash/wiki/Snapshots) to disk. Defaults to false. Optional.
 
 ### Example: no optional arguments
-`CREATE pizzas 1 OFF_HEAP=false` would be encoded as:
+`CREATE pizzas 0` would be encoded as:
 ```
 6\r\nCREATE6\r\npizzas1\r\n0
 ```
