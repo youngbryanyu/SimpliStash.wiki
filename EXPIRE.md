@@ -27,7 +27,7 @@ EXPIRE <key> <ttl> <num_opt_args> [NAME=<name>]
 - `key`: The key to apply the TTL to. Required.
 - `ttl`: The time-to-live in milliseconds to apply to the key. Required.
 - `num_opt_args`: The number of optional arguments specified. Required.
-- `-name`: The name of the stash to use. Defaults to `default`. Optional.
+- `NAME`: The name of the stash to use. Defaults to `default`. Optional.
 
 ### Example
 `EXPIRE john 9000 1 NAME=people` would be encoded as:
