@@ -78,6 +78,17 @@ A fatal prefix is sent prefixing any non-recoverable error message sent back by 
 ## Null values
 If a value is null, the server will return the value `*NULL`. The full encoded response would be `5\r\nVALUE5\r\nNULL`.
 
+## Case sensitivity
+Commands sent through the TCP protocol to the server are case sensitive, and must be in the upper case. Optional argument names must also be in upper case.
+
+## Optional arguments format
+A single optional argument should be specified in the form `<ARG>=<value>` where `<ARG>` is the name of the optional argument in upper case and `<value>` is the value of the optional argument.
+
+For example, `GET name 1 NAME=names` would be encoded as:
+```
+3\r\nGET4\r\nname1\r\n110\r\nNAME=names
+```
+
 ## Invalid protocol handling
 If the client sends invalid length-prefixed messages to the server, the behavior of the server is to disconnect the client. These include things like:
 1. Sending length prefixes that are not at least 1
@@ -90,13 +101,4 @@ This should not be a problem if communicating with the server through the CLI, s
 ## Buffer limit reached
 The max buffer size is set to 3 times the max key length (256 bytes) and max stash length (65536 bytes), which is `197376 bytes` or `~.2 mb`. If the client's buffer exceeds this limit before its commands are processed, they will be disconnected. In practice this shouldn't happen since commands are processed as tokens are parsed and the default Netty server behavior is to process 65536 bytes at a time, which means after at most 65536, command handling will occur to process commands are clean up the buffer.
 
-## Case sensitivity
-Commands sent through the TCP protocol to the server are case sensitive, and must be in the upper case. Optional argument names must also be in upper case.
 
-## Optional arguments format
-A single optional argument should be specified in the form `<ARG>=<value>` where `<ARG>` is the name of the optional argument in upper case and `<value>` is the value of the optional argument.
-
-For example, `GET name 1 NAME=names` would be encoded as:
-```
-3\r\nGET4\r\nname1\r\n110\r\nNAME=names
-```
