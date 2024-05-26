@@ -1,4 +1,4 @@
-The INFO command returns information about a single stash. The information returned includes:
+Returns information about a single stash. The information returned includes:
 - Number of keys
 - Max number of keys allowed before eviction
 - Whether the values are stored off-heap
@@ -10,7 +10,7 @@ The INFO command returns information about a single stash. The information retur
 ```
 info [-name <name>]
 ```
-- `name`: The specific stash we are operating on. Defaults to "default" if not specified. Optional. 
+- `-name`: The name of the stash to use. Defaults to "default". Optional. 
 
 ### Example
 In the example below, we request info about the default stash. Then we request info about the default stash but it doesn't exist.
@@ -33,7 +33,7 @@ Assume all values are encoded using the length-prefixed [protocol](https://githu
 INFO <num_opt_args> [NAME]
 ```
 - `num_opt_args`: The number of optional args specified. Required.
-- `NAME`: The name of the stash to operate on. Defaults to "default" if not specified. Optional.
+- `NAME`: The name of the stash to use. Defaults to "default". Optional. 
 
 ### Example
 `INFO 1 NAMES` would be encoded as:
