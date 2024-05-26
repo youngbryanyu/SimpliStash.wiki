@@ -6,7 +6,7 @@ If enabled, snapshots to disk are taken with a 60 second delay between the end o
 This means that after a snapshot is taken, a 60 second time window will elapse before the next attempted snapshot is taken (assuming a write happened).
 
 ## Enabling snapshots
-Snapshots can be enabled only when creating a new stash with the [CREATE](https://github.com/youngbryanyu/SimpliStash/wiki/CREATE) command by specifying the corresponding optional argument. All snapshots are written to the `snapshot_files` directory in the root directory of the project.
+Snapshots can be enabled only when creating a new stash with the [CREATE](https://github.com/youngbryanyu/SimpliStash/wiki/CREATE) command by specifying the corresponding optional argument. All snapshots are written to the `snapshot_files` directory relative to the current working directory, and if it doesn't exist it will be created.
 
 Snapshots are disabled for the `default` stash.
 
@@ -25,3 +25,5 @@ When a new snapshot file is created, the current state of the database will be w
 > ⚠️ The WAL (write-ahead-log) feature is not yet supported, so all writes that happen in between the ongoing snapshot and the previous snapshot will be lost if a node goes down while a snapshot is being actively written to disk.
 
 > ⚠️ The [eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction) ordering is not maintained inside a snapshot. Serializing the in-memory data structure to maintain the eviction ordering is yet to be implemented.
+
+> ⚠️ Running two nodes on the same machine can cause conflicts with snapshot files if there is a naming conflict. Currently, there is no feature to allow a custom directory for the snapshot files, but it will be implemented in the future. 
