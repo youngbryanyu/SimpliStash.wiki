@@ -30,7 +30,7 @@ EXPIRE <key> <ttl> <num_opt_args> [NAME=<name>]
 - `-name`: The name of the stash to use. Defaults to `default`. Optional.
 
 ### Example
-`EXPIRE john 9000 0 NAME=people` would be encoded as:
+`EXPIRE john 9000 1 NAME=people` would be encoded as:
 ```
 6\r\nEXPIRE4\r\njohn4\r\n90001\r\n011\r\nNAME=people
 ```
