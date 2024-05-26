@@ -1,7 +1,7 @@
 ## Starting the server
 Assuming you've already done the necessary [setup](https://github.com/youngbryanyu/SimpliStash/wiki/Setup), to start a single instance of SimpliStash and have its server listen for commands, run:
 ```
-sstash-cli <primary_port> <read_only_port> [master_ip] [master_port]
+sstash <primary_port> <read_only_port> [master_ip] [master_port]
 ```
 - `primary_port`: The [primary port](#primary-port) used. Required.
 - `read_only_port`: The [read-only port](#read-only-port) used for read-only clients. Required.
@@ -9,6 +9,19 @@ sstash-cli <primary_port> <read_only_port> [master_ip] [master_port]
 - `master_port`: The port of the master node. This should be set when starting a node as a read-replica. Optional.
 
 If `master_ip` and `master_port` are both set, the node is started as a [read replica](#read-replica)
+
+### Example: starting master
+To start a master node with primary port 3000 and read only port 3001, we can run
+```
+sstash 3000 3001
+```
+
+### Example: starting read-replica
+To start a read-replica node with primary port 400 and read only port 4001, which connects to the master node in the [previous example](#Example:-starting-master) we can run
+```
+sstash 4000 4001 <master_ip> 3000
+```
+The master node's IP address can vary so I left it generic.
 
 ### Default stash
 All nodes by default have a stash named "default" which cannot be dropped (it can be cleared though using the [CLEAR](https://github.com/youngbryanyu/SimpliStash/wiki/CLEAR) command). A **stash** is essentially a table of key-value pairs. This stash has all the default settings enforced (this currently cannot be changed). Thus, it has periodic snapshots disabled, supports up to 1 million keys, and stores values off-heap.
