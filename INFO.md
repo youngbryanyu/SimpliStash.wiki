@@ -13,29 +13,32 @@ info [-name <name>]
 - `-name`: The name of the stash to use. Defaults to "default". Optional. 
 
 ### Example
-In the example below, we request info about the default stash. Then we request info about the default stash but it doesn't exist.
+In the example below, we request info about the default stash.
 ```
 > info
 - Number of keys: 	0
 - Max keys allowed: 	1000000
 - Off-heap: 		true
 - Snapshots enabled: 	false
-
-> info -name burgers
-INFO failed: Stash doesn't exist
 ```
 
 ## TCP
-Assume all values are encoded using the length-prefixed [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), without spaces in between (the spaces in the TCP format are just for clarification). For example by `SET NAME JOE` I mean `3\r\nSET4\r\nNAME3\r\nJOE` where each value is prefixed by it's length followed by the delimiter `\r\n`.
+For how to send commands directly through the TCP connection, see the [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol) section.
 
 ### Format
 ```
-INFO <num_opt_args> [NAME]
+INFO <num_opt_args> [NAME=<name>]
 ```
-- `num_opt_args`: The number of optional args specified. Required.
+- `num_opt_args`: The number of optional arguments specified. Required.
 - `NAME`: The name of the stash to use. Defaults to "default". Optional. 
 
-### Example
+### Example: no optional arguments
+`INFO 0` would be encoded as:
+```
+4\r\nINFO1\r\n0
+```
+
+### Example: with optional arguments
 `INFO 1 NAMES` would be encoded as:
 ```
 4\r\nINFO1\r\n15\r\nNAMES
