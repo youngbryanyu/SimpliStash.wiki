@@ -21,7 +21,7 @@ For how to send commands directly through the TCP connection, see the [protocol]
 
 ### Format
 ```
-DELETE <key> <num_opt_args> [NAME]
+DELETE <key> <num_opt_args> [NAME=<name>]
 ```
 - `key`: The key to delete. Required.
 - `num_opt_args`: The number of optional arguments specified. Required.
