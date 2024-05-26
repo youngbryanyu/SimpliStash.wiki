@@ -11,13 +11,13 @@ sstash <primary_port> <read_only_port> [master_ip] [master_port]
 If `master_ip` and `master_port` are both set, the node is started as a [read replica](#read-replica).
 
 ### Example: starting a master node
-To start a master node with primary port 3000 and read only port 3001, we can run
+To start a master node with primary port 3000 and read only port 3001, we can run:
 ```
 sstash 3000 3001
 ```
 
 ### Example: starting a read-replica node
-To start a read-replica node with primary port 400 and read only port 4001, which connects to the master node in the [previous example](#Example:-starting-master) we can run
+To start a read-replica node with primary port 4000 and read only port 4001, which connects to the master node (with primary port 3000) in the previous example we can run:
 ```
 sstash 4000 4001 <master_ip> 3000
 ```
