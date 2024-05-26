@@ -15,5 +15,5 @@ sstash-cli localhost 3000
 ## Checking connection
 The CLI quietly sends a PING request before each command sent to ensure the connection with the server is still there. Upon a losing connection to the server, the CLI automatically closes on the next command entered.
 
-## Commands
+## CLI Commands
 See [Commands](https://github.com/youngbryanyu/SimpliStash/wiki/Commands) for command usage within the CLI.
