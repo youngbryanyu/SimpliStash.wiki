@@ -1,4 +1,4 @@
-The ECHO command simply sends some value to the server. Then the server sends the exact same value back.
+Sends a value to the server, then the server sends the exact same value back.
 
 ## CLI
 
@@ -8,13 +8,11 @@ echo <value>
 ```
 - `value`: The value that the server should echo back. Required.
 
-### Example
-In the example below we simply echo `hello world!` then echo `2024`.
+### Example: valid input
+In the example below we simply echo `hello world!`.
 ```
 > echo "hello world!"
 hello world!
-> echo 2024
-2024
 ```
 
 ## TCP
