@@ -1,4 +1,4 @@
-Sets the value for a key. The maximum allowed size for a key is `256 bytes` and the maximum allowed size for a value is `65536` bytes. Fails if these limits are exceeded.
+Sets the value for a key. The maximum allowed size for a key is `256 bytes` and the maximum allowed size for a value is `65536 bytes`. Fails if these limits are exceeded.
 
 ## CLI
 
