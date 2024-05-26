@@ -75,6 +75,9 @@ An error prefix is sent prefixing any recoverable error message sent back by the
 ### FATAL
 A fatal prefix is sent prefixing any non-recoverable error message sent back by the server. This includes errors that are hard for the server to recover from. For example, if the server wanted to send "Disconnecting..." back to the client, it would send the encoding: `5\r\nFATAL16\r\nDisconnecting...`.
 
+## Null values
+If a value is null, the server will return the value `*NULL`. The full encoded response would be `5\r\nVALUE5\r\nNULL`.
+
 ## Invalid protocol handling
 If the client sends invalid length-prefixed messages to the server, the behavior of the server is to disconnect the client. These include things like:
 1. Sending length prefixes that are not at least 1
