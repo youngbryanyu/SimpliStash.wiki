@@ -8,7 +8,7 @@ echo <value>
 ```
 - `value`: The value that the server should echo back. Required.
 
-### Example: valid input
+### Example
 In the example below we simply echo `hello world!`.
 ```
 > echo "hello world!"
@@ -16,13 +16,13 @@ hello world!
 ```
 
 ## TCP
-Assume all values are encoded using the length-prefixed [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), without spaces in between (the spaces in the TCP format are just for clarification). For example by `SET NAME JOE` I mean `3\r\nSET4\r\nNAME3\r\nJOE` where each value is prefixed by it's length followed by the delimiter `\r\n`.
+For how to send commands directly through the TCP connection, see the [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol) section.
 
 ### Format
 ```
 ECHO <value>
 ```
-- `value`: This is a required field specifying the value that the server should echo back.
+- `value`: The value that the server should echo back. Required.
 
 ### Example
 `ECHO hello` would be encoded as:
