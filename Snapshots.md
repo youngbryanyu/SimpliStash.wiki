@@ -17,7 +17,7 @@ When spinning up a node, the new node will be populated with all stashes backed 
 3. Expiration times of all TTLed keys
 
 ## Serialization
-Similar to the network [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), everything is serialized to disk in a length-prefixed way. The metadata associated with a stash (e.g. name, max keys, off-heap, etc) are serialized first followed by all keys, values, and expiration times.
+Similar to the network [protocol](https://github.com/youngbryanyu/SimpliStash/wiki/Protocol), everything is serialized to disk in a length-prefixed way. The metadata associated with a stash (e.g. name, max keys, off-heap, etc) is serialized first followed by all keys, values, and expiration times.
 
 When a new snapshot file is created, the current state of the database will be written to a file named `<stash_name>_temp.snapshot`. Once the new snapshot is committed, it will replace the old snapshot located at `<stash_name>.snapshot`.
 
