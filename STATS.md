@@ -14,7 +14,7 @@ stats
 ```
 
 ### Example: master node
-In the example below, we request the stats about a master node.
+In the example below, we request the stats from a master node.
 ```
 > stats
 Heap memory stats (bytes):
