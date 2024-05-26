@@ -24,12 +24,12 @@ This is the read-only port that only allows read commands to be processed. All w
 To maximize performance, all read operations should be sent to the read-only port.
 
 ## Read replica
-When a node is configured as a read-replica, all write commands sent to the master node will be forwarded to the read-replica, with some potential delay due to network travel time. Within a read replica, clients can only connect to the node through the read-only port since the primary port becomes reserved for command forwarding from the master node.
+When a node is configured as a read-replica, all write commands sent to the master node will be forwarded to the read-replica, with some potential delay due to network travel time. Within a read replica, clients can only connect to the node through the read-only port since the primary port becomes reserved for command forwarding from the master node. See [replication](https://github.com/youngbryanyu/SimpliStash/wiki/Replication) for more details.
 
 ## Runtime constants
 
 ### Max number of connections
-The primary port and read-only port each can accept up to 1000 concurrent connections. However, if a node is configured as a read-replica, its primary port will only allow a single connection in which the master node will connect to forward commands.
+The primary port and read-only port each can accept up to 1000 concurrent connections. However, if a node is configured as a read-replica, its primary port will only allow a single connection which is used by the master node to forward write commands.
 
 ### Default max key count
 The default max number of keys allowed in a stash is 1,000,000. 
