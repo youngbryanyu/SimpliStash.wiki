@@ -24,5 +24,6 @@ FYI a stash is essentially a table of simple string key-value pairs (hence, the 
 - [Eviction](https://github.com/youngbryanyu/SimpliStash/wiki/Eviction)
 - [TTL (Time-to-live)](https://github.com/youngbryanyu/SimpliStash/wiki/TTL-(Time-to-live))
 - [On-heap vs. Off-heap Storage](https://github.com/youngbryanyu/SimpliStash/wiki/On-heap-vs.-Off-heap-Storage)
+- [Memory Limits](https://github.com/youngbryanyu/SimpliStash/wiki/Memory-Limits)
 - [Configurations (TODO)](https://github.com/youngbryanyu/SimpliStash/wiki/Configurations-(TODO))
 - [Contributing](https://github.com/youngbryanyu/SimpliStash/wiki/Contributing)
