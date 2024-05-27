@@ -1,6 +1,6 @@
 Welcome to the SimpliStash wiki! See the sections below for more details and usage info. 
 
-FYI a stash is essentially a table of key-value pairs (hence, the name of the database :P). The database is very simple and supports only string data types for keys and values.
+FYI a stash is essentially a table of key-value pairs (hence, the name of the database :P). The database is very simple and supports only the string data type for keys and values.
 
 - [Setup](https://github.com/youngbryanyu/SimpliStash/wiki/Setup)
 - [Server](https://github.com/youngbryanyu/SimpliStash/wiki/Server)
